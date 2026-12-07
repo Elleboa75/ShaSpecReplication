@@ -6,7 +6,7 @@ import nibabel as nib
 from skimage.transform import resize
 import math
 
-from batchgenerators.transforms import Compose
+from batchgenerators.transforms.abstract_transforms import Compose
 from batchgenerators.transforms.spatial_transforms import SpatialTransform, MirrorTransform
 from batchgenerators.transforms.color_transforms import BrightnessMultiplicativeTransform, GammaTransform, BrightnessTransform, ContrastAugmentationTransform
 from batchgenerators.transforms.noise_transforms import GaussianNoiseTransform, GaussianBlurTransform
@@ -258,12 +258,12 @@ class BraTSDataSet(data.Dataset):
         t1ceNII = nib.load(datafiles["t1ce"])
         t2NII = nib.load(datafiles["t2"])
         labelNII = nib.load(datafiles["label"])
-        flair = self.truncate(flairNII.get_data())
-        t1 = self.truncate(t1NII.get_data())
-        t1ce = self.truncate(t1ceNII.get_data())
-        t2 = self.truncate(t2NII.get_data())
+        flair = self.truncate(np.asanyarray(flairNII.dataobj))
+        t1 = self.truncate(np.asanyarray(t1NII.dataobj))
+        t1ce = self.truncate(np.asanyarray(t1ceNII.dataobj))
+        t2 = self.truncate(np.asanyarray(t2NII.dataobj))
         image = np.array([flair, t1, t1ce, t2])  # 4x240x240x150
-        label = labelNII.get_data()
+        label = np.asanyarray(labelNII.dataobj)
         image = image.astype(np.float32)
         label = label.astype(np.float32)
 
@@ -340,12 +340,12 @@ class BraTSDataSet(data.Dataset):
         t1ceNII = nib.load(datafiles["t1ce"])
         t2NII = nib.load(datafiles["t2"])
         labelNII = nib.load(datafiles["label"])
-        flair = self.truncate(flairNII.get_data())
-        t1 = self.truncate(t1NII.get_data())
-        t1ce = self.truncate(t1ceNII.get_data())
-        t2 = self.truncate(t2NII.get_data())
+        flair = self.truncate(np.asanyarray(flairNII.dataobj))
+        t1 = self.truncate(np.asanyarray(t1NII.dataobj))
+        t1ce = self.truncate(np.asanyarray(t1ceNII.dataobj))
+        t2 = self.truncate(np.asanyarray(t2NII.dataobj))
         image = np.array([flair, t1, t1ce, t2])  # 4x240x240x150
-        label = labelNII.get_data()
+        label = np.asanyarray(labelNII.dataobj)
         image = image.astype(np.float32)
         label = label.astype(np.float32)
 
@@ -395,12 +395,12 @@ class BraTSDataSet(data.Dataset):
         t1ceNII = nib.load(datafiles["t1ce"])
         t2NII = nib.load(datafiles["t2"])
         labelNII = nib.load(datafiles["label"])
-        flair = self.truncate(flairNII.get_data())
-        t1 = self.truncate(t1NII.get_data())
-        t1ce = self.truncate(t1ceNII.get_data())
-        t2 = self.truncate(t2NII.get_data())
+        flair = self.truncate(np.asanyarray(flairNII.dataobj))
+        t1 = self.truncate(np.asanyarray(t1NII.dataobj))
+        t1ce = self.truncate(np.asanyarray(t1ceNII.dataobj))
+        t2 = self.truncate(np.asanyarray(t2NII.dataobj))
         image = np.array([flair, t1, t1ce, t2])  # 4x240x240x150
-        label = labelNII.get_data()
+        label = np.asanyarray(labelNII.dataobj)
         image = image.astype(np.float32)
         label = label.astype(np.float32)
 
@@ -516,12 +516,12 @@ class BraTSValDataSet(data.Dataset):
         t2NII = nib.load(datafiles["t2"])
         labelNII = nib.load(datafiles["label"])
 
-        flair = self.truncate(flairNII.get_data())
-        t1 = self.truncate(t1NII.get_data())
-        t1ce = self.truncate(t1ceNII.get_data())
-        t2 = self.truncate(t2NII.get_data())
+        flair = self.truncate(np.asanyarray(flairNII.dataobj))
+        t1 = self.truncate(np.asanyarray(t1NII.dataobj))
+        t1ce = self.truncate(np.asanyarray(t1ceNII.dataobj))
+        t2 = self.truncate(np.asanyarray(t2NII.dataobj))
         image = np.array([flair, t1, t1ce, t2])  # 4x240x240x150
-        label = labelNII.get_data()
+        label = np.asanyarray(labelNII.dataobj)
         name = datafiles["name"]
 
         label = self.id2trainId(label)
@@ -611,11 +611,12 @@ class BraTSEvalDataSet(data.Dataset):
         t1ceNII = nib.load(datafiles["t1ce"])
         t2NII = nib.load(datafiles["t2"])
 
-        flair = self.truncate(flairNII.get_data())
-        t1 = self.truncate(t1NII.get_data())
-        t1ce = self.truncate(t1ceNII.get_data())
-        t2 = self.truncate(t2NII.get_data())
+        flair = self.truncate(np.asanyarray(flairNII.dataobj))
+        t1 = self.truncate(np.asanyarray(t1NII.dataobj))
+        t1ce = self.truncate(np.asanyarray(t1ceNII.dataobj))
+        t2 = self.truncate(np.asanyarray(t2NII.dataobj))
         image = np.array([flair, t1, t1ce, t2])  # 4x240x240x150
+
         name = datafiles["name"]
 
         image = image.transpose((0, 3, 1, 2))  # Channel x Depth x H x W

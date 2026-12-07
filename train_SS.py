@@ -43,8 +43,8 @@ def get_arguments():
     parser = argparse.ArgumentParser(description="Shared-Specific model for 3D Medical Image Segmentation.")
 
     parser.add_argument("--data_dir", type=str, default='./datalist/')
-    parser.add_argument("--train_list", type=str, default='BraTS20/BraTS20_train.csv')
-    parser.add_argument("--val_list", type=str, default='BraTS20_val.csv')
+    parser.add_argument("--train_list", type=str, default='BraTS18/BraTS18_train.csv')
+    parser.add_argument("--val_list", type=str, default='BraTS18/BraTS18_val.csv')
     parser.add_argument("--snapshot_dir", type=str, default='snapshots/example/')
     parser.add_argument("--reload_path", type=str, default='snapshots/example/last.pth')
     parser.add_argument("--reload_from_checkpoint", type=str2bool, default=False)

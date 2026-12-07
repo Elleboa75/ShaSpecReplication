@@ -8,9 +8,10 @@ import torch.distributed as dist
 
 from utils.logger import get_logger
 from utils.pyt_utils import parse_devices, all_reduce_tensor, extant_file
-
+from torch.nn.parallel import DistributedDataParallel
 try:
-    from apex.parallel import DistributedDataParallel, SyncBatchNorm
+
+    from torch.nn import SyncBatchNorm
 except ImportError:
     raise ImportError(
         "Please install apex from https://www.github.com/nvidia/apex .")
@@ -50,7 +51,8 @@ class Engine(object):
             dist.init_process_group(backend="nccl", init_method='env://')
             self.devices = [i for i in range(self.world_size)]
         else:
-            gpus = os.environ["CUDA_VISIBLE_DEVICES"]
+            #gpus = os.environ["CUDA_VISIBLE_DEVICES"]
+            gpus = os.getenv('CUDA_VISIBLE_DEVICES')
             self.devices =  [i for i in range(len(gpus.split(',')))]
 
     def inject_default_parser(self):
