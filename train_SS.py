@@ -181,7 +181,7 @@ def main():
     """Create the ConResNet model and then start the training."""
     parser = get_arguments()
     print(parser)
-    # os.environ["CUDA_VISIBLE_DEVICES"] = '0'
+    #os.environ["CUDA_VISIBLE_DEVICES"] = '0'
 
     with Engine(custom_parser=parser) as engine:
         args = parser.parse_args()
